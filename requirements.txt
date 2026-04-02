@@ -1,0 +1,8 @@
+streamlit
+pandas
+numpy
+scikit-learn
+scipy
+SQLAlchemy
+mysql-connector-python
+pymysql

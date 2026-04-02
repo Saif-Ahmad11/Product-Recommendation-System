@@ -1,0 +1,18 @@
+version: "3.8"
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: ai_recommender_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: recommender_db
+      MYSQL_USER: recommender
+      MYSQL_PASSWORD: recommender_pass
+    ports:
+      - "3306:3306"
+    command: --default-authentication-plugin=mysql_native_password --local-infile=1
+    volumes:
+      - mysql_data:/var/lib/mysql
+volumes:
+  mysql_data:
